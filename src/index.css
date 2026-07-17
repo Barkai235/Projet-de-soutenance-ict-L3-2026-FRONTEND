@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary:       #4f46e5;
+    --primary-dark:  #3730a3;
+    --primary-light: #e0e7ff;
+    --surface:       #ffffff;
+    --bg:            #f6f8fc;
+    --bg-soft:       #eef2ff;
+    --border:        #e2e8f0;
+    --text:          #0f172a;
+    --muted:         #64748b;
+    --radius-xl:     1rem;
+    --radius-2xl:    1.25rem;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.4;
+  }
+
+  ::-webkit-scrollbar        { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track  { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb  { background: #cbd5e1; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+}
+
+/* ── Dark mode ─────────────────────────────────────────── */
+html.dark {
+  color-scheme: dark;
+  --surface: #1e293b;
+  --bg:      #0f172a;
+  --border:  #334155;
+  --text:    #f1f5f9;
+  --muted:   #94a3b8;
+}
+
+html.dark body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Background overrides */
+html.dark .bg-white           { background-color: #1e293b !important; }
+html.dark .bg-gray-50         { background-color: #0f172a !important; }
+html.dark .bg-gray-100        { background-color: #1e293b !important; }
+html.dark .bg-slate-50        { background-color: #0f172a !important; }
+
+/* Text overrides */
+html.dark .text-gray-900,
+html.dark .text-slate-900,
+html.dark .text-slate-800     { color: #f1f5f9 !important; }
+html.dark .text-gray-800      { color: #e2e8f0 !important; }
+html.dark .text-gray-700,
+html.dark .text-slate-700     { color: #cbd5e1 !important; }
+html.dark .text-gray-600,
+html.dark .text-slate-600     { color: #94a3b8 !important; }
+html.dark .text-gray-500      { color: #64748b !important; }
+html.dark .text-gray-400      { color: #475569 !important; }
+
+/* Border overrides */
+html.dark .border-gray-100,
+html.dark .border-slate-100   { border-color: #334155 !important; }
+html.dark .border-gray-200    { border-color: #334155 !important; }
+html.dark .border-gray-300    { border-color: #475569 !important; }
+
+/* Form elements */
+html.dark input:not([type='checkbox']):not([type='radio']):not([type='range']),
+html.dark select,
+html.dark textarea {
+  background-color: #1e293b !important;
+  color:            #f1f5f9 !important;
+  border-color:     #475569 !important;
+}
+
+html.dark input::placeholder { color: #64748b !important; }
+
+/* ──────────────────────────────────────────────────────── */
+
+@layer components {
+  .workspace-shell {
+    @apply min-h-screen bg-slate-50;
+  }
+  .workspace-page {
+    @apply mx-auto w-full max-w-[1400px] px-4 py-5 sm:px-6 lg:px-8;
+  }
+  .workspace-header {
+    @apply mb-5 flex items-start justify-between gap-3 rounded-2xl border border-slate-100 bg-white px-5 py-4 shadow-sm;
+  }
+  .workspace-title {
+    @apply text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl;
+  }
+  .workspace-subtitle {
+    @apply mt-1 text-sm text-slate-500;
+  }
+  .card {
+    @apply bg-white rounded-2xl border border-slate-100 shadow-sm;
+  }
+  .card-hover {
+    @apply card transition-all duration-200 hover:shadow-md hover:-translate-y-0.5;
+  }
+  .page-title {
+    @apply text-2xl font-bold text-slate-800 tracking-tight;
+  }
+  .section-title {
+    @apply text-base font-semibold text-slate-700;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .panel {
+    @apply rounded-2xl border border-slate-100 bg-white p-4 shadow-sm sm:p-5;
+  }
+  .data-table-wrap {
+    @apply overflow-x-auto rounded-2xl border border-slate-100 bg-white shadow-sm;
+  }
+  .data-table thead tr {
+    @apply border-b border-slate-100 bg-slate-50;
+  }
+  .data-table th {
+    @apply px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wide text-slate-500;
+  }
+  .data-table td {
+    @apply px-4 py-3 text-sm text-slate-700;
+  }
+}

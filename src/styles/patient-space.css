@@ -1,0 +1,151 @@
+/**
+ * Thème espace patient — onglets, en-têtes de page, cartes.
+ * Activé avec .patient-space sur le conteneur racine du layout.
+ */
+.patient-space {
+  --patient-primary: #059669;
+  --patient-primary-dark: #047857;
+  --patient-primary-soft: rgba(5, 150, 105, 0.09);
+  --patient-accent: #14b8a6;
+  --patient-border: rgba(5, 150, 105, 0.18);
+  --patient-shadow: 0 4px 24px rgba(15, 23, 42, 0.05);
+  /* Colonne principale — confort lecture sur grand écran (≈ max-w-7xl) */
+  --patient-content-max: 80rem;
+  /* Messagerie, appel vidéo — proche du bandeau max-w-[1600px] */
+  --patient-content-max-wide: 96rem;
+}
+
+.patient-space .patient-main {
+  background: linear-gradient(180deg, #ecfdf5 0%, #f0fdf9 28%, #f8fafc 55%, #f1f5f9 100%);
+  /* Une seule barre du haut (plus de bandeau d’onglets) */
+  min-height: calc(100vh - 3.75rem);
+}
+
+@media (min-width: 640px) {
+  .patient-space .patient-main {
+    min-height: calc(100vh - 4rem);
+  }
+}
+
+/* Menu latéral patient */
+.patient-space .patient-sidebar {
+  overscroll-behavior: contain;
+}
+
+.patient-space .patient-sidebar-nav {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(5, 150, 105, 0.35) transparent;
+}
+
+.patient-space .patient-sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.patient-space .patient-sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgba(5, 150, 105, 0.35);
+  border-radius: 9999px;
+}
+
+.patient-space .patient-sidebar-link:focus-visible {
+  outline: 2px solid var(--patient-primary);
+  outline-offset: 2px;
+}
+
+.patient-space .workspace-header {
+  border-color: var(--patient-border);
+  background: linear-gradient(135deg, #ffffff 0%, rgba(236, 253, 245, 0.9) 45%, #ffffff 100%);
+  box-shadow: var(--patient-shadow);
+}
+
+.patient-space .workspace-title {
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.patient-space .workspace-subtitle {
+  color: #64748b;
+}
+
+.patient-space .workspace-page .rounded-2xl.border.border-gray-100,
+.patient-space .workspace-page .rounded-2xl.border.border-slate-100 {
+  border-color: rgba(5, 150, 105, 0.12) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.patient-space .workspace-page input[type='text'],
+.patient-space .workspace-page input[type='search'],
+.patient-space .workspace-page input[type='email'],
+.patient-space .workspace-page input[type='password'],
+.patient-space .workspace-page input[type='number'],
+.patient-space .workspace-page input[type='time'],
+.patient-space .workspace-page input[type='date'],
+.patient-space .workspace-page select,
+.patient-space .workspace-page textarea {
+  border-color: rgba(5, 150, 105, 0.2);
+}
+
+.patient-space .workspace-page input:focus,
+.patient-space .workspace-page select:focus,
+.patient-space .workspace-page textarea:focus {
+  outline: none;
+  border-color: var(--patient-primary);
+  box-shadow: 0 0 0 3px var(--patient-primary-soft);
+}
+
+/* Défilement horizontal discret pour la barre d’onglets (mobile) */
+.patient-space .scrollbar-patient {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(5, 150, 105, 0.35) transparent;
+}
+
+.patient-space .scrollbar-patient::-webkit-scrollbar {
+  height: 5px;
+}
+
+.patient-space .scrollbar-patient::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.patient-space .scrollbar-patient::-webkit-scrollbar-thumb {
+  background: rgba(5, 150, 105, 0.35);
+  border-radius: 9999px;
+}
+
+.patient-space .patient-top-nav .patient-nav-pill:focus-visible {
+  outline: 2px solid var(--patient-primary);
+  outline-offset: 2px;
+}
+
+/**
+ * Colonne de contenu unique pour toutes les pages patient (même largeur).
+ * Variante --wide : messagerie (deux panneaux).
+ */
+.patient-space .patient-main-inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--patient-content-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-bottom: 2rem;
+}
+
+@media (min-width: 640px) {
+  .patient-space .patient-main-inner {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .patient-space .patient-main-inner {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.patient-space .patient-main-inner--wide {
+  max-width: var(--patient-content-max-wide);
+}

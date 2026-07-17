@@ -1,0 +1,109 @@
+/**
+ * Thème clinique — espace cardiologue (onglets, listes, formulaires)
+ * Utilisé avec la classe .cardiologue-space sur le conteneur racine.
+ */
+.cardiologue-space {
+  --cardio-primary: #0d9488;
+  --cardio-primary-dark: #0f766e;
+  --cardio-primary-soft: rgba(13, 148, 136, 0.08);
+  --cardio-accent: #14b8a6;
+  --cardio-surface: #ffffff;
+  --cardio-page-bg: linear-gradient(180deg, #f0fdfa 0%, #f4f7f9 35%, #f8fafc 100%);
+  --cardio-border: rgba(15, 23, 42, 0.08);
+  --cardio-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+  --cardio-radius: 1rem;
+}
+
+.cardiologue-space .cardiologue-main {
+  background: var(--cardio-page-bg);
+  min-height: calc(100vh - 8rem);
+}
+
+/* En-têtes de page (workspace-*) */
+.cardiologue-space .workspace-header {
+  border-color: rgba(13, 148, 136, 0.2);
+  background: linear-gradient(135deg, #ffffff 0%, rgba(240, 253, 250, 0.85) 50%, #ffffff 100%);
+  box-shadow: var(--cardio-shadow);
+}
+
+.cardiologue-space .workspace-title {
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.cardiologue-space .workspace-subtitle {
+  color: #64748b;
+}
+
+/* Panneaux & cartes blanches génériques dans la zone */
+.cardiologue-space .cardiologue-main .rounded-2xl.border.border-gray-100,
+.cardiologue-space .cardiologue-main .rounded-2xl.border.border-slate-100 {
+  border-color: rgba(13, 148, 136, 0.12) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+/* Champs natifs (hors composants React déjà stylés) */
+.cardiologue-space .cardiologue-main input[type='text'],
+.cardiologue-space .cardiologue-main input[type='search'],
+.cardiologue-space .cardiologue-main input[type='email'],
+.cardiologue-space .cardiologue-main input[type='password'],
+.cardiologue-space .cardiologue-main input[type='number'],
+.cardiologue-space .cardiologue-main input[type='time'],
+.cardiologue-space .cardiologue-main input[type='date'],
+.cardiologue-space .cardiologue-main select,
+.cardiologue-space .cardiologue-main textarea {
+  border-radius: 0.75rem;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.cardiologue-space .cardiologue-main input:focus,
+.cardiologue-space .cardiologue-main select:focus,
+.cardiologue-space .cardiologue-main textarea:focus {
+  outline: none;
+  border-color: var(--cardio-primary) !important;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+}
+
+/* Listes / séparateurs */
+.cardiologue-space .cardiologue-main .divide-y > * {
+  border-color: rgba(13, 148, 136, 0.08);
+}
+
+/* Liens d’action */
+.cardiologue-space .cardiologue-main a.text-blue-600,
+.cardiologue-space .cardiologue-main a.text-sky-600 {
+  color: var(--cardio-primary);
+}
+
+.cardiologue-space .cardiologue-main a.text-blue-600:hover,
+.cardiologue-space .cardiologue-main a.text-sky-600:hover {
+  color: var(--cardio-primary-dark);
+}
+
+.cardiologue-space .cardiologue-main a.text-blue-500,
+.cardiologue-space .cardiologue-main span.text-blue-500 {
+  color: var(--cardio-primary);
+}
+
+.cardiologue-space .cardiologue-main a.text-blue-500:hover {
+  color: var(--cardio-primary-dark);
+}
+
+/* Textarea & champs formulaire (santé — focus teal discret) */
+.cardiologue-space .cardiologue-main textarea:focus {
+  outline: none;
+  border-color: var(--cardio-primary) !important;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+/* Cartes / panneaux workspace */
+.cardiologue-space .cardiologue-main .bg-white.rounded-2xl.border.border-gray-100 {
+  border-color: rgba(13, 148, 136, 0.1);
+}
+
+/* Scrollbar discrète dans la zone */
+.cardiologue-space .cardiologue-main ::-webkit-scrollbar-thumb {
+  background: rgba(13, 148, 136, 0.35);
+}

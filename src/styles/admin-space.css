@@ -1,0 +1,114 @@
+/**
+ * Thème console — espace administrateur (aligné sur l’architecture cardiologue, palette distincte)
+ * Utiliser la classe .admin-space sur le conteneur racine du layout admin.
+ */
+.admin-space {
+  --admin-primary: #e11d48;
+  --admin-primary-dark: #be123c;
+  --admin-primary-soft: rgba(225, 29, 72, 0.08);
+  --admin-accent: #fb7185;
+  --admin-surface: #ffffff;
+  --admin-page-bg: linear-gradient(180deg, #fff1f2 0%, #f8fafc 38%, #f1f5f9 100%);
+  --admin-border: rgba(15, 23, 42, 0.08);
+  --admin-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+  --admin-radius: 1rem;
+}
+
+.admin-space .admin-main {
+  background: var(--admin-page-bg);
+  min-height: calc(100vh - 8rem);
+}
+
+.admin-space .workspace-header {
+  border-color: rgba(225, 29, 72, 0.2);
+  background: linear-gradient(135deg, #ffffff 0%, rgba(255, 241, 242, 0.9) 50%, #ffffff 100%);
+  box-shadow: var(--admin-shadow);
+}
+
+.admin-space .workspace-title {
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.admin-space .workspace-subtitle {
+  color: #64748b;
+}
+
+.admin-space .admin-main .rounded-2xl.border.border-gray-100,
+.admin-space .admin-main .rounded-2xl.border.border-slate-100 {
+  border-color: rgba(225, 29, 72, 0.12) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.admin-space .admin-main input[type='text'],
+.admin-space .admin-main input[type='search'],
+.admin-space .admin-main input[type='email'],
+.admin-space .admin-main input[type='password'],
+.admin-space .admin-main input[type='number'],
+.admin-space .admin-main input[type='time'],
+.admin-space .admin-main input[type='date'],
+.admin-space .admin-main select,
+.admin-space .admin-main textarea {
+  border-radius: 0.75rem;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.admin-space .admin-main input:focus,
+.admin-space .admin-main select:focus,
+.admin-space .admin-main textarea:focus {
+  outline: none;
+  border-color: var(--admin-primary) !important;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2);
+}
+
+.admin-space .admin-main .divide-y > * {
+  border-color: rgba(225, 29, 72, 0.08);
+}
+
+.admin-space .admin-main a.text-blue-600,
+.admin-space .admin-main a.text-sky-600 {
+  color: var(--admin-primary);
+}
+
+.admin-space .admin-main a.text-blue-600:hover,
+.admin-space .admin-main a.text-sky-600:hover {
+  color: var(--admin-primary-dark);
+}
+
+.admin-space .admin-main a.text-blue-500,
+.admin-space .admin-main span.text-blue-500 {
+  color: var(--admin-primary);
+}
+
+.admin-space .admin-main a.text-blue-500:hover {
+  color: var(--admin-primary-dark);
+}
+
+.admin-space .admin-main textarea:focus {
+  outline: none;
+  border-color: var(--admin-primary) !important;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
+}
+
+.admin-space .admin-main .bg-white.rounded-2xl.border.border-gray-100 {
+  border-color: rgba(225, 29, 72, 0.1);
+}
+
+.admin-space .admin-main .panel {
+  border-color: rgba(225, 29, 72, 0.1);
+}
+
+.admin-space .admin-main .data-table-wrap {
+  border-color: rgba(225, 29, 72, 0.1);
+}
+
+.admin-space .admin-main .data-table thead tr {
+  background: linear-gradient(180deg, #fff1f2 0%, #fce7e9 100%);
+  border-color: rgba(225, 29, 72, 0.1);
+}
+
+.admin-space .admin-main ::-webkit-scrollbar-thumb {
+  background: rgba(225, 29, 72, 0.35);
+}
